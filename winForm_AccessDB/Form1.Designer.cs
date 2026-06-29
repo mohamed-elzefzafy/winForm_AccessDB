@@ -30,6 +30,8 @@
         {
             this.mainTapPanel = new System.Windows.Forms.TabControl();
             this.tabEmployee = new System.Windows.Forms.TabPage();
+            this.label5 = new System.Windows.Forms.Label();
+            this.cboDepartment = new System.Windows.Forms.ComboBox();
             this.dgvAllData = new System.Windows.Forms.DataGridView();
             this.btnSearch = new System.Windows.Forms.Button();
             this.btnUpdate = new System.Windows.Forms.Button();
@@ -44,12 +46,24 @@
             this.label1 = new System.Windows.Forms.Label();
             this.txtId = new System.Windows.Forms.TextBox();
             this.tabDepartments = new System.Windows.Forms.TabPage();
-            this.cboDepartment = new System.Windows.Forms.ComboBox();
-            this.label5 = new System.Windows.Forms.Label();
+            this.dgvAllDepartmentsData = new System.Windows.Forms.DataGridView();
+            this.btnSearchDepartMent = new System.Windows.Forms.Button();
+            this.btnEditDepartMent = new System.Windows.Forms.Button();
+            this.btnRemoveDepartMent = new System.Windows.Forms.Button();
+            this.btnAddDepartMent = new System.Windows.Forms.Button();
+            this.nmEmployeeNum = new System.Windows.Forms.NumericUpDown();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.txtDepartName = new System.Windows.Forms.TextBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.txtDepartNum = new System.Windows.Forms.TextBox();
             this.mainTapPanel.SuspendLayout();
             this.tabEmployee.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllData)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSalary)).BeginInit();
+            this.tabDepartments.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllDepartmentsData)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nmEmployeeNum)).BeginInit();
             this.SuspendLayout();
             // 
             // mainTapPanel
@@ -88,8 +102,27 @@
             this.tabEmployee.TabIndex = 0;
             this.tabEmployee.Text = "Employee";
             // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Location = new System.Drawing.Point(469, 134);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(32, 16);
+            this.label5.TabIndex = 28;
+            this.label5.Text = "القسم";
+            // 
+            // cboDepartment
+            // 
+            this.cboDepartment.FormattingEnabled = true;
+            this.cboDepartment.Location = new System.Drawing.Point(102, 134);
+            this.cboDepartment.Name = "cboDepartment";
+            this.cboDepartment.Size = new System.Drawing.Size(338, 24);
+            this.cboDepartment.TabIndex = 27;
+            // 
             // dgvAllData
             // 
+            this.dgvAllData.AllowUserToAddRows = false;
+            this.dgvAllData.AllowUserToDeleteRows = false;
             this.dgvAllData.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvAllData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvAllData.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -212,6 +245,17 @@
             // tabDepartments
             // 
             this.tabDepartments.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.tabDepartments.Controls.Add(this.dgvAllDepartmentsData);
+            this.tabDepartments.Controls.Add(this.btnSearchDepartMent);
+            this.tabDepartments.Controls.Add(this.btnEditDepartMent);
+            this.tabDepartments.Controls.Add(this.btnRemoveDepartMent);
+            this.tabDepartments.Controls.Add(this.btnAddDepartMent);
+            this.tabDepartments.Controls.Add(this.nmEmployeeNum);
+            this.tabDepartments.Controls.Add(this.label8);
+            this.tabDepartments.Controls.Add(this.label9);
+            this.tabDepartments.Controls.Add(this.txtDepartName);
+            this.tabDepartments.Controls.Add(this.label10);
+            this.tabDepartments.Controls.Add(this.txtDepartNum);
             this.tabDepartments.Location = new System.Drawing.Point(4, 25);
             this.tabDepartments.Name = "tabDepartments";
             this.tabDepartments.Padding = new System.Windows.Forms.Padding(3);
@@ -219,22 +263,112 @@
             this.tabDepartments.TabIndex = 1;
             this.tabDepartments.Text = "Departments";
             // 
-            // cboDepartment
+            // dgvAllDepartmentsData
             // 
-            this.cboDepartment.FormattingEnabled = true;
-            this.cboDepartment.Location = new System.Drawing.Point(102, 134);
-            this.cboDepartment.Name = "cboDepartment";
-            this.cboDepartment.Size = new System.Drawing.Size(338, 24);
-            this.cboDepartment.TabIndex = 27;
+            this.dgvAllDepartmentsData.AllowUserToAddRows = false;
+            this.dgvAllDepartmentsData.AllowUserToDeleteRows = false;
+            this.dgvAllDepartmentsData.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvAllDepartmentsData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAllDepartmentsData.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.dgvAllDepartmentsData.Location = new System.Drawing.Point(3, 284);
+            this.dgvAllDepartmentsData.Name = "dgvAllDepartmentsData";
+            this.dgvAllDepartmentsData.RowHeadersWidth = 51;
+            this.dgvAllDepartmentsData.RowTemplate.Height = 24;
+            this.dgvAllDepartmentsData.Size = new System.Drawing.Size(620, 244);
+            this.dgvAllDepartmentsData.TabIndex = 41;
             // 
-            // label5
+            // btnSearchDepartMent
             // 
-            this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(469, 134);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(32, 16);
-            this.label5.TabIndex = 28;
-            this.label5.Text = "القسم";
+            this.btnSearchDepartMent.Location = new System.Drawing.Point(55, 186);
+            this.btnSearchDepartMent.Name = "btnSearchDepartMent";
+            this.btnSearchDepartMent.Size = new System.Drawing.Size(114, 34);
+            this.btnSearchDepartMent.TabIndex = 40;
+            this.btnSearchDepartMent.Text = "بحث";
+            this.btnSearchDepartMent.UseVisualStyleBackColor = true;
+            this.btnSearchDepartMent.Click += new System.EventHandler(this.btnSearchDepartMent_Click);
+            // 
+            // btnEditDepartMent
+            // 
+            this.btnEditDepartMent.Location = new System.Drawing.Point(191, 186);
+            this.btnEditDepartMent.Name = "btnEditDepartMent";
+            this.btnEditDepartMent.Size = new System.Drawing.Size(114, 34);
+            this.btnEditDepartMent.TabIndex = 39;
+            this.btnEditDepartMent.Text = "تعديل البيانات";
+            this.btnEditDepartMent.UseVisualStyleBackColor = true;
+            this.btnEditDepartMent.Click += new System.EventHandler(this.btnEditDepartMent_Click);
+            // 
+            // btnRemoveDepartMent
+            // 
+            this.btnRemoveDepartMent.Location = new System.Drawing.Point(322, 186);
+            this.btnRemoveDepartMent.Name = "btnRemoveDepartMent";
+            this.btnRemoveDepartMent.Size = new System.Drawing.Size(114, 34);
+            this.btnRemoveDepartMent.TabIndex = 38;
+            this.btnRemoveDepartMent.Text = "مسح البيانات";
+            this.btnRemoveDepartMent.UseVisualStyleBackColor = true;
+            this.btnRemoveDepartMent.Click += new System.EventHandler(this.btnRemoveDepartMent_Click);
+            // 
+            // btnAddDepartMent
+            // 
+            this.btnAddDepartMent.Location = new System.Drawing.Point(442, 186);
+            this.btnAddDepartMent.Name = "btnAddDepartMent";
+            this.btnAddDepartMent.Size = new System.Drawing.Size(114, 34);
+            this.btnAddDepartMent.TabIndex = 37;
+            this.btnAddDepartMent.Text = "إدخال";
+            this.btnAddDepartMent.UseVisualStyleBackColor = true;
+            this.btnAddDepartMent.Click += new System.EventHandler(this.btnAddDepartMent_Click);
+            // 
+            // nmEmployeeNum
+            // 
+            this.nmEmployeeNum.Location = new System.Drawing.Point(102, 117);
+            this.nmEmployeeNum.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nmEmployeeNum.Name = "nmEmployeeNum";
+            this.nmEmployeeNum.Size = new System.Drawing.Size(338, 22);
+            this.nmEmployeeNum.TabIndex = 34;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(446, 123);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(68, 16);
+            this.label8.TabIndex = 33;
+            this.label8.Text = "عدد الموظفين";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(461, 70);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(53, 16);
+            this.label9.TabIndex = 32;
+            this.label9.Text = "إسم القسم";
+            // 
+            // txtDepartName
+            // 
+            this.txtDepartName.Location = new System.Drawing.Point(102, 64);
+            this.txtDepartName.Name = "txtDepartName";
+            this.txtDepartName.Size = new System.Drawing.Size(338, 22);
+            this.txtDepartName.TabIndex = 31;
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(462, 18);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(52, 16);
+            this.label10.TabIndex = 30;
+            this.label10.Text = "رقم القسم";
+            // 
+            // txtDepartNum
+            // 
+            this.txtDepartNum.Location = new System.Drawing.Point(102, 12);
+            this.txtDepartNum.Name = "txtDepartNum";
+            this.txtDepartNum.Size = new System.Drawing.Size(338, 22);
+            this.txtDepartNum.TabIndex = 29;
             // 
             // frmConnectWithAccess
             // 
@@ -250,6 +384,10 @@
             this.tabEmployee.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAllData)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numSalary)).EndInit();
+            this.tabDepartments.ResumeLayout(false);
+            this.tabDepartments.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAllDepartmentsData)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nmEmployeeNum)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -274,6 +412,17 @@
         private System.Windows.Forms.TabPage tabDepartments;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.ComboBox cboDepartment;
+        private System.Windows.Forms.DataGridView dgvAllDepartmentsData;
+        private System.Windows.Forms.Button btnSearchDepartMent;
+        private System.Windows.Forms.Button btnEditDepartMent;
+        private System.Windows.Forms.Button btnRemoveDepartMent;
+        private System.Windows.Forms.Button btnAddDepartMent;
+        private System.Windows.Forms.NumericUpDown nmEmployeeNum;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox txtDepartName;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.TextBox txtDepartNum;
     }
 }
 

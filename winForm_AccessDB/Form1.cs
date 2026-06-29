@@ -23,11 +23,19 @@ namespace winForm_AccessDB
 
 
 
-        string connectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=\"D:\\programming\\access\\access projects\\testDb_With_Winforms.accdb\"";
+        //string connectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=\"D:\\programming\\access\\access projects\\testDb_With_Winforms.accdb\"";
+        string connectionString = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=testDb_With_Winforms.accdb";
 
         void getAllData()
         {
             dgvAllData.DataSource = Data();
+
+
+        }
+
+        void getAllDataDepartments()
+        {
+            dgvAllDepartmentsData.DataSource = DataDepartments();
 
 
         }
@@ -94,6 +102,30 @@ ON Employee.Department = Department.id";
         }
 
 
+        private DataTable DataDepartments()
+        {
+            DataTable dt = new DataTable();
+
+            string query = "select * from Department";
+
+            try
+            {
+                OleDbDataAdapter da =
+                    new OleDbDataAdapter(
+                        query,
+                        connectionString);
+
+                da.Fill(dt);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+            return dt;
+        }
+
+
         private void excute(OleDbCommand cmd , string strMessage)
         {
             try
@@ -113,7 +145,28 @@ ON Employee.Department = Department.id";
             }
             getAllData();
         }
-   
+
+
+        private void excuteDepartment(OleDbCommand cmd, string strMessage)
+        {
+            try
+            {
+
+                cmd.Connection.Open();
+                cmd.ExecuteNonQuery();
+
+
+                MessageBox.Show(strMessage);
+                cmd.Connection.Close();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            getAllDataDepartments();
+        }
+
 
         private void Form1_Load(object sender, EventArgs e)
         {
@@ -144,6 +197,7 @@ ON Employee.Department = Department.id";
             LoadDepartments();
 
             dgvAllData.DataSource = Data();
+            dgvAllDepartmentsData.DataSource = DataDepartments();
         }
 
    
@@ -291,5 +345,98 @@ ON Employee.Department = Department.id";
             cboDepartment.ValueMember = "id";
         }
 
+        private void btnAddDepartMent_Click(object sender, EventArgs e)
+        {
+            int id = int.Parse(txtDepartNum.Text);
+            string name = txtDepartName.Text;
+            decimal employee_num = nmEmployeeNum.Value;
+
+            OleDbConnection conn = new OleDbConnection(connectionString);
+
+            string query =
+                "insert into Department values (@id,@Name,@employee_num)";
+
+            OleDbCommand cmd = new OleDbCommand(query, conn);
+
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@Name", name);
+            cmd.Parameters.AddWithValue("@employee_num", employee_num);
+       
+
+            excuteDepartment(cmd, "added successfully");
+        }
+
+        private void btnRemoveDepartMent_Click(object sender, EventArgs e)
+        {
+            int id = int.Parse(txtDepartNum.Text);
+            OleDbConnection conn = new OleDbConnection(connectionString);
+            string query = "delete from Department where id = @id";
+            OleDbCommand cmd = new OleDbCommand(query, conn);
+
+            cmd.Parameters.AddWithValue("@id", id);
+
+            excuteDepartment(cmd, "deleted succefully");
+        }
+
+
+
+        private void btnEditDepartMent_Click(object sender, EventArgs e)
+        {
+            int id = int.Parse(txtDepartNum.Text);
+            string name = txtDepartName.Text;
+            decimal employee_num = nmEmployeeNum.Value;
+
+
+
+            OleDbConnection conn = new OleDbConnection(connectionString);
+            string query = "update Department set Name = @name , employee_num = @employee_num where id = @id";
+            OleDbCommand cmd = new OleDbCommand(query, conn);
+
+            cmd.Parameters.AddWithValue("@Name", name);
+            cmd.Parameters.AddWithValue("@employee_num", employee_num);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            excuteDepartment(cmd, "updated succefully");
+        }
+
+        private void btnSearchDepartMent_Click(object sender, EventArgs e)
+        {
+            DataTable dt = new DataTable();
+            int id = int.Parse(txtDepartNum.Text);
+
+            OleDbConnection conn = new OleDbConnection(connectionString);
+            string query = "select * from Department where id = @id";
+
+            OleDbCommand cmd = new OleDbCommand(query, conn);
+
+            cmd.Parameters.AddWithValue("@id", id);
+
+
+            try
+            {
+                conn.Open();
+                OleDbDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    txtDepartName.Text = reader["Name"].ToString();
+                    nmEmployeeNum.Value = Convert.ToDecimal(reader["employee_num"]);
+                }
+                else
+                {
+                    MessageBox.Show("القسم غير موجود");
+                }
+
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
     }
 }
